@@ -1,26 +1,46 @@
----
-name: Create Release
+name: Release
+
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - 'main'
+
+permissions: {}
+
 jobs:
-  build:
-    name: Create Release
+  release-please:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@master
-      - name: Create Release
-      - uses: fregante/release-with-changelog@v3
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
+        # A PR opened with GITHUB_TOKEN starts no workflows, so CI would never
+        # run on the release PR. A PAT's PR triggers CI like anyone else's.
         with:
-          token: ${{ secrets.NODE_GITHUB_TOKEN }}
-          title: 'Release {tag}'
-          exclude: true
-          commit-template: '- {title} ← {hash}'
-          template: |
-            ### Changelog
+          token: ${{ secrets.AUTOMERGE_TOKEN }}
 
-            {commits}
-
-            {range}
+  # Trusted publishing: npm verifies this job's OIDC token against the trusted
+  # publisher configured for the package on npmjs.com, so no NPM_TOKEN is stored.
+  publish:
+    runs-on: ubuntu-latest
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # No registry-url here: it would write an .npmrc that expects NODE_AUTH_TOKEN.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: npm publish --provenance --access public

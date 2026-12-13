@@ -3,14 +3,21 @@
   "version": "2.0.0",
   "description": "bookshelf.js plugin for fastify",
   "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.29.0",
   "author": "butlerx - butlerx@notthe.cloud",
   "license": "MIT",
   "scripts": {
-    "test": "tap tests"
+    "test": "tap"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/butlerx/fastify-bookshelfJS.git"
+    "url": "git+https://github.com/butlerx/fastify-bookshelfjs.git"
   },
   "keywords": [
     "Fastify",
@@ -22,14 +29,25 @@
     "url": "https://github.com/butlerx/fastify-bookshelfjs/issues"
   },
   "homepage": "https://github.com/butlerx/fastify-bookshelfjs#readme",
+  "peerDependencies": {
+    "fastify": "^4.0.0 || ^5.0.0"
+  },
   "dependencies": {
     "bookshelf": "^1.2.0",
-    "fastify-plugin": "^3.0.0",
-    "knex": "^0.95.13"
+    "fastify-plugin": "^5.1.0",
+    "knex": "^3.3.0"
   },
   "devDependencies": {
-    "fastify": "^3.22.1",
-    "sqlite3": "^4.0.9",
-    "tap": "^15.0.10"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-import-x": "^4.20.1",
+    "eslint-plugin-prettier": "^5.5.7",
+    "fastify": "^5.12.9",
+    "fastify-v4": "npm:fastify@^4.29.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "sqlite3": "^5.1.7",
+    "tap": "^21.8.1"
   }
 }

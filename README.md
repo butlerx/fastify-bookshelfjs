@@ -1,22 +1,26 @@
 # Fastify BookshelfJS Plugin
 
-Bookshelf.js is a Javascript ORM built on top of knex.js. This plugin adds a
-shared bookshelf object to fastify that can be accessed from anywhere.
+Bookshelf.js is a Javascript ORM built on top of knex.js. This plugin adds a shared bookshelf object to fastify that can
+be accessed from anywhere.
+
+## Requirements
+
+- Node.js 22 or later
+- fastify 4 or 5 (install it in your app; the plugin declares it as a peer dependency)
+
+knex 3 and bookshelf 1.x are installed as dependencies of this plugin.
 
 ## Installation
 
 ```
-$ yarn add fastify-bookshelfjs
+$ npm install fastify fastify-bookshelfjs
 
-# Then add one of the following:
-$ yarn add pg
-$ yarn add sqlite3
-$ yarn add mysql
-$ yarn add mysql2
-$ yarn add mariasql
-$ yarn add strong-oracle
-$ yarn add oracle
-$ yarn add mssql
+# Then add the driver for your database:
+$ npm install pg
+$ npm install sqlite3
+$ npm install mysql2
+$ npm install mssql
+$ npm install oracledb
 ```
 
 ## Usage
@@ -39,16 +43,34 @@ fastify.get('/', (request, reply) => {
 });
 ```
 
+Registration runs a test query against the database, so a connection problem fails `fastify.ready()` instead of the
+first request.
+
 ## Further reading
 
-Bookshelf used knex.js refer to
-[knexjs docs](http://knexjs.org/#Installation-client) for connection options.
+Bookshelf used knex.js refer to [knexjs docs](https://knexjs.org/guide/#configuration-options) for connection options.
 
-[Bookshelf Docs](http://bookshelfjs.org/)
+[Bookshelf Docs](https://bookshelfjs.org/)
 
-## Version
+## Development
 
-v2.0.0
+The toolchain is managed with [mise](https://mise.jdx.dev/). The `.mise.toml` file lists Node, pnpm and the other tools,
+and its `[tasks]` section holds the common commands.
+
+```
+$ mise install
+$ mise run install
+$ mise run test
+$ mise run check
+$ mise run hooks   # install the git hooks, once per clone
+```
+
+## Upgrading from 2.x
+
+- fastify 3 is no longer supported. Use fastify 4 or 5.
+- knex 0.x is replaced by knex 3. The plugin passes its options straight to `knex()`, but check the
+  [knex 3 release notes](https://github.com/knex/knex/releases) for changes that affect your own queries.
+- Node.js 22 or later is required.
 
 ## License
 

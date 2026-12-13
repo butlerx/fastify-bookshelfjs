@@ -1,0 +1,49 @@
+[tools]
+node       = "lts"
+pnpm       = "12.29.0"
+prek       = "latest"
+tombi      = "1.11.2"
+zizmor     = "latest"
+shellcheck = "latest"
+
+[settings]
+experimental = true
+lockfile     = true
+
+[tasks.install]
+description = "Install dependencies from the lockfile"
+run         = "pnpm install --frozen-lockfile"
+
+[tasks.test]
+description = "Run tests"
+run         = "pnpm test"
+alias       = "t"
+
+[tasks.lint]
+description = "Lint JavaScript with ESLint"
+run         = "pnpm exec eslint ."
+
+[tasks."lint:fix"]
+description = "Fix ESLint issues"
+run         = "pnpm exec eslint --fix ."
+
+[tasks.format]
+description = "Format JSON, Markdown and TOML"
+run         = ["pnpm exec prettier --write .", "tombi format"]
+alias       = "f"
+
+[tasks."format:check"]
+description = "Check formatting of JSON, Markdown and TOML"
+run         = ["pnpm exec prettier --check .", "tombi format --check"]
+
+[tasks.check]
+description = "Run all checks (format, lint, test, actions)"
+depends     = ["format:check", "lint", "test", "check:actions"]
+
+[tasks."check:actions"]
+description = "Lint GitHub Actions workflows"
+run         = "zizmor --no-progress .github"
+
+[tasks.hooks]
+description = "Install the prek git hooks"
+run         = "prek install --install-hooks --hook-type pre-commit --hook-type commit-msg"
