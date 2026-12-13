@@ -1,9 +1,6 @@
-const fastifyV5 = require('fastify');
-const fastifyV4 = require('fastify-v4');
+const fastify = require('fastify');
 const { test } = require('tap');
 
-// CI runs the suite once per fastify major; both are locked in devDependencies.
-const fastify = process.env.FASTIFY_MAJOR === '4' ? fastifyV4 : fastifyV5;
 const bookshelf = require('..');
 
 const sqlite = {

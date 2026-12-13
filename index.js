@@ -8,5 +8,5 @@ module.exports = fastifyPlugin(
     fastify.decorate('bookshelf', handler);
     await handler.knex.raw(`select 'I have ${opts.connection.database}' as status`);
   },
-  { fastify: '4.x || 5.x' },
+  { fastify: '5.x' },
 );

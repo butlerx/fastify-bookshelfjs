@@ -6,7 +6,7 @@ be accessed from anywhere.
 ## Requirements
 
 - Node.js 22 or later
-- fastify 4 or 5 (install it in your app; the plugin declares it as a peer dependency)
+- fastify 5 (install it in your app; the plugin declares it as a peer dependency)
 
 knex 3 and bookshelf 1.x are installed as dependencies of this plugin.
 
@@ -67,7 +67,7 @@ $ mise run hooks   # install the git hooks, once per clone
 
 ## Upgrading from 2.x
 
-- fastify 3 is no longer supported. Use fastify 4 or 5.
+- fastify 5 is required. fastify 3 and 4 are end of life and no longer supported.
 - knex 0.x is replaced by knex 3. The plugin passes its options straight to `knex()`, but check the
   [knex 3 release notes](https://github.com/knex/knex/releases) for changes that affect your own queries.
 - Node.js 22 or later is required.
