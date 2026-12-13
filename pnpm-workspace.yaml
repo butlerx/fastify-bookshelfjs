@@ -1,2 +1,10 @@
 allowBuilds:
   sqlite3: true
+
+# Patched versions of transitive dev dependencies. sqlite3 (via node-gyp) and
+# tap (via c8 and pacote) still pin ranges with known advisories. Remove each
+# entry once its parent's own range reaches the fix.
+overrides:
+  tar: ^8.0.2
+  glob: ^14.0.6
+  minimatch: ^11.0.8
