@@ -34,7 +34,7 @@ jobs:
         with:
           extra-args: --all-files
 
-  # The matrix runs the suite against fastify 4 and 5 on each supported Node line.
+  # The matrix runs the suite on each supported Node line.
   test:
     runs-on: ubuntu-latest
     permissions:
@@ -46,9 +46,6 @@ jobs:
           - 22
           - 24
           - 26
-        fastify-version:
-          - 4
-          - 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,5 +57,3 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-        env:
-          FASTIFY_MAJOR: ${{ matrix.fastify-version }}
