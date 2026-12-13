@@ -47,7 +47,7 @@
     "fastify-v4": "npm:fastify@^4.29.1",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
-    "sqlite3": "^5.1.7",
+    "sqlite3": "^6.0.1",
     "tap": "^21.8.1"
   }
 }
