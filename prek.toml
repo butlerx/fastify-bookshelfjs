@@ -36,9 +36,4 @@ hooks = [{ id = "zizmor", pass_filenames = false, args = ["--no-progress", ".git
 
 [[repos]]
 repo  = "local"
-hooks = [
-  # Runs the biome from package.json rather than a second, unpinned copy in a
-  # hook env, so `pnpm exec biome check` and this hook agree on the same code.
-  # Needs `pnpm install` first, which the CI job and the README both do.
-  { id = "biome-check", name = "biome-check", language = "system", entry = "pnpm exec biome check --write --no-errors-on-unmatched", types_or = ["javascript", "json"] }
-]
+hooks = [{ id = "eslint", name = "eslint", entry = "pnpm exec eslint --fix", language = "system", types_or = ["javascript"] }, { id = "prettier", name = "prettier", entry = "pnpm exec prettier --write --ignore-unknown", language = "system", types_or = ["json", "markdown"] }]

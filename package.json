@@ -13,9 +13,7 @@
   "author": "butlerx - butlerx@notthe.cloud",
   "license": "MIT",
   "scripts": {
-    "test": "tap",
-    "lint": "biome check .",
-    "format": "biome check --write ."
+    "test": "tap"
   },
   "repository": {
     "type": "git",
@@ -40,9 +38,15 @@
     "knex": "^3.3.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-import-x": "^4.20.1",
+    "eslint-plugin-prettier": "^5.5.7",
     "fastify": "^5.12.9",
     "fastify-v4": "npm:fastify@^4.29.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "sqlite3": "^5.1.7",
     "tap": "^21.8.1"
   }

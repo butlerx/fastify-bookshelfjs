@@ -1,8 +1,9 @@
+const fastifyV5 = require('fastify');
+const fastifyV4 = require('fastify-v4');
 const { test } = require('tap');
+
 // CI runs the suite once per fastify major; both are locked in devDependencies.
-const fastify = require(
-  process.env.FASTIFY_MAJOR === '4' ? 'fastify-v4' : 'fastify',
-);
+const fastify = process.env.FASTIFY_MAJOR === '4' ? fastifyV4 : fastifyV5;
 const bookshelf = require('..');
 
 const sqlite = {
@@ -26,11 +27,7 @@ const build = async (t, options = sqlite) => {
 test('fastify.bookshelf should be decorated after ready', async (t) => {
   const app = await build(t);
   t.ok(app.bookshelf, 'fastify.bookshelf exists');
-  t.equal(
-    typeof app.bookshelf.Model,
-    'function',
-    'exposes the bookshelf Model constructor',
-  );
+  t.equal(typeof app.bookshelf.Model, 'function', 'exposes the bookshelf Model constructor');
 });
 
 test('bookshelf.knex should be able to query', async (t) => {
@@ -66,11 +63,7 @@ test('a route handler should share the same bookshelf instance', async (t) => {
   await app.ready();
   const res = await app.inject({ method: 'GET', url: '/status' });
   t.equal(res.statusCode, 200, 'route responds');
-  t.same(
-    res.json(),
-    { status: 'ok' },
-    'route queried through fastify.bookshelf',
-  );
+  t.same(res.json(), { status: 'ok' }, 'route queried through fastify.bookshelf');
 });
 
 test('registration should fail when the database cannot be opened', async (t) => {

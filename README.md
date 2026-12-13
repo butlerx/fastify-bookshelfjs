@@ -1,7 +1,7 @@
 # Fastify BookshelfJS Plugin
 
-Bookshelf.js is a Javascript ORM built on top of knex.js. This plugin adds a
-shared bookshelf object to fastify that can be accessed from anywhere.
+Bookshelf.js is a Javascript ORM built on top of knex.js. This plugin adds a shared bookshelf object to fastify that can
+be accessed from anywhere.
 
 ## Requirements
 
@@ -43,21 +43,19 @@ fastify.get('/', (request, reply) => {
 });
 ```
 
-Registration runs a test query against the database, so a connection problem
-fails `fastify.ready()` instead of the first request.
+Registration runs a test query against the database, so a connection problem fails `fastify.ready()` instead of the
+first request.
 
 ## Further reading
 
-Bookshelf used knex.js refer to
-[knexjs docs](https://knexjs.org/guide/#configuration-options) for connection options.
+Bookshelf used knex.js refer to [knexjs docs](https://knexjs.org/guide/#configuration-options) for connection options.
 
 [Bookshelf Docs](https://bookshelfjs.org/)
 
 ## Development
 
-The toolchain is managed with [mise](https://mise.jdx.dev/). The `.mise.toml`
-file lists Node, pnpm and the other tools, and its `[tasks]` section holds the
-common commands.
+The toolchain is managed with [mise](https://mise.jdx.dev/). The `.mise.toml` file lists Node, pnpm and the other tools,
+and its `[tasks]` section holds the common commands.
 
 ```
 $ mise install
@@ -70,10 +68,8 @@ $ mise run hooks   # install the git hooks, once per clone
 ## Upgrading from 2.x
 
 - fastify 3 is no longer supported. Use fastify 4 or 5.
-- knex 0.x is replaced by knex 3. The plugin passes its options straight to
-  `knex()`, but check the
-  [knex 3 release notes](https://github.com/knex/knex/releases) for changes
-  that affect your own queries.
+- knex 0.x is replaced by knex 3. The plugin passes its options straight to `knex()`, but check the
+  [knex 3 release notes](https://github.com/knex/knex/releases) for changes that affect your own queries.
 - Node.js 22 or later is required.
 
 ## License

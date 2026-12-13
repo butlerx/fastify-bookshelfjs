@@ -20,21 +20,25 @@ run         = "pnpm test"
 alias       = "t"
 
 [tasks.lint]
-description = "Lint and check formatting with biome"
-run         = "pnpm exec biome check ."
+description = "Lint JavaScript with ESLint"
+run         = "pnpm exec eslint ."
+
+[tasks."lint:fix"]
+description = "Fix ESLint issues"
+run         = "pnpm exec eslint --fix ."
 
 [tasks.format]
-description = "Format and fix lint issues with biome"
-run         = "pnpm exec biome check --write ."
+description = "Format JSON, Markdown and TOML"
+run         = ["pnpm exec prettier --write .", "tombi format"]
 alias       = "f"
 
 [tasks."format:check"]
-description = "Check formatting with biome"
-run         = "pnpm exec biome check ."
+description = "Check formatting of JSON, Markdown and TOML"
+run         = ["pnpm exec prettier --check .", "tombi format --check"]
 
 [tasks.check]
-description = "Run all checks (lint, test, actions)"
-depends     = ["lint", "test", "check:actions"]
+description = "Run all checks (format, lint, test, actions)"
+depends     = ["format:check", "lint", "test", "check:actions"]
 
 [tasks."check:actions"]
 description = "Lint GitHub Actions workflows"
